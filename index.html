@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дайджест · Афиша и рекомендации</title>
+<meta name="description" content="Демонстрация афиши и рекомендаций. Все события вымышлены.">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+<link rel="icon" href="./illustration.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="wrap mast"><div class="mast-controls"><button type="button" id="theme-toggle" class="quiet" aria-pressed="false">Светлая тема</button></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="main-title">
+  <div class="hero-text"><p class="eyebrow">ДЕМОНСТРАЦИЯ</p><h1 id="main-title"><a id="nav-overview" href="#lenta" aria-label="Дайджест: открыть ленту выпусков">Дайджест<span>.</span></a></h1><p class="intro">Что послушать, посмотреть и куда сходить.</p></div>
+  <div class="art" aria-hidden="true"><div class="lens a"></div><div class="lens b"></div><div class="lens c"></div><div class="beam"></div><div class="star">✦</div><div class="grain"></div></div>
+  <p class="snapshot" id="latest-release-date" hidden>Последний выпуск: <a href="#lenta"><b id="latest-release-label"></b></a></p>
+</section>
+<nav class="site-nav" aria-label="Разделы дайджеста">
+  <a id="nav-feed" href="#lenta">Лента</a>
+  <a id="nav-events" href="#afisha" aria-current="page">Афиша</a>
+  <a id="nav-recs" href="#rekomendatsii">Рекомендации</a>
+</nav>
+<section class="overview" id="obzor" aria-label="Общий раздел" hidden>
+  <a class="overview-card" href="#afisha"><strong>Афиша</strong><span>Живая музыка, театр и кино. Даты, площадки и закладки.</span><span class="overview-go" aria-hidden="true">↗</span></a>
+  <a class="overview-card" href="#rekomendatsii"><strong>Рекомендации</strong><span>Музыка, кино, выставки и идеи куда сходить. Подборки по дате и теме.</span><span class="overview-go" aria-hidden="true">↗</span></a>
+</section>
+<section class="catalog" id="event-panel" aria-label="События">
+  <div class="topfilter">
+    <nav id="categories" aria-label="Разделы">
+      <button type="button" data-type="all" aria-pressed="true">Все</button><button type="button" data-type="music" aria-pressed="false">Музыка</button><button type="button" data-type="theatre" aria-pressed="false">Театр</button><button type="button" data-type="film" aria-pressed="false">Кино</button>
+    </nav>
+    <div class="event-actions"><button id="past" class="quiet" type="button" aria-label="Прошедшее" title="Прошедшее" aria-pressed="false"><svg class="mobile-action" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 12V6m0 6h6m3-5v5l3 2"/></svg><span class="desktop-action">Прошедшее</span></button><button id="saved" class="quiet" type="button" aria-label="Закладки" title="Закладки" aria-pressed="false"><span class="bookmark-icon" aria-hidden="true">☆</span><span class="desktop-action"> Закладки</span><span class="desktop-action" id="saved-count"></span></button></div>
+  </div>
+  <div class="filters">
+    <label class="search"><span class="sr">Поиск по названию, месту или исполнителю</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4 4"/></svg><input id="query" type="search" placeholder="Название, исполнитель, город"></label>
+    <label class="select" id="music-format-filter" hidden><span class="sr">Формат музыки</span><select id="music-formats"><option value="all">Все форматы</option><option value="concert">Концерты</option><option value="festival">Фестивали</option><option value="party">Вечеринки</option></select></label>
+    <label class="select"><span class="sr">Группировка событий</span><select id="event-group"><option value="default">Ближайшие</option><option value="day">По датам</option><option value="month">По месяцам</option><option value="city">По городам</option><option value="artist">По артистам</option></select></label>
+    <label class="select"><span class="sr">География</span><select id="geography"><option value="all">Все страны</option><option value="russia">Россия</option><option value="abroad">За границей</option></select></label>
+    <label class="visa-filter" id="visa-filter" hidden><input type="checkbox" id="visa-easy"> <span>Без визы или с визой по прибытии</span></label>
+    <button type="button" id="reset" class="quiet" aria-label="Сбросить фильтры" title="Сбросить фильтры" hidden><svg class="mobile-action" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 9m1-9V2m0 5h5"/></svg><span class="desktop-action">Сбросить</span></button>
+  </div>
+  <div class="statusline"><p id="result-count" role="status">Загружаю афишу…</p><p id="status-note">Примеры событий, без продажи билетов</p></div>
+  <div class="grid" id="results"></div>
+  <div class="more"><button id="more" class="quiet" type="button" hidden>Показать ещё</button></div>
+</section>
+<section class="catalog recommendations" id="rec-panel" aria-labelledby="rec-title" hidden>
+  <h2 id="rec-title">Подборки</h2>
+  <p class="rec-intro" id="rec-intro">Демонстрационные подборки: музыка, кино и события.</p>
+  <nav id="rec-tabs" aria-label="Подборки по темам">
+    <button type="button" data-rec="all" aria-pressed="true">Все</button><button type="button" data-rec="tracks" aria-pressed="false">Музыка</button><button type="button" data-rec="films" aria-pressed="false">Кино</button><button type="button" data-rec="out" aria-pressed="false">Куда сходить</button>
+  </nav>
+  <div id="rec-issues"><p class="rec-intro">Загружаю выпуски…</p></div>
+</section>
+</main>
+<footer class="wrap footer"><p>Все названия, даты и цены в демо вымышлены. Это не афиша реальных мероприятий.</p></footer>
+<template id="card">
+  <details class="card event-card">
+    <summary class="event-summary">
+      <div class="card-top"><p class="kind"><span aria-hidden="true"></span><b></b></p><span class="artist-chevron" aria-hidden="true"></span></div>
+      <h2 class="event-title"></h2><p class="date"></p><p class="location"></p><span class="event-open-label">Подробнее</span>
+    </summary>
+    <div class="event-details">
+      <div class="event-detail-head"><a class="item-link" target="_blank" rel="noopener noreferrer"></a><button class="starbtn" type="button" aria-pressed="false" title="В закладки">☆</button></div>
+      <p class="detail"></p><div class="card-links"></div>
+    </div>
+  </details>
+</template>
+</body></html>
